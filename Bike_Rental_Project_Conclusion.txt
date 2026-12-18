@@ -1,0 +1,42 @@
+BIKE RENTAL DEMAND ANALYSIS AND FORECASTING
+
+NOTE ABOUT THE DATES
+The dataset's original date labels were shifted to 2025-2026.
+The rental observations remain historical values; they are not actual
+bike rental observations collected during 2025 or 2026.
+
+1. DATASET SUMMARY
+Hourly records after cleaning: 17356
+Daily records: 730
+Date range: 2025-01-01 to 2026-12-31
+Total bike rentals: 3290845
+Average daily rentals: 4508.01
+Missing values after cleaning: 0
+
+2. STATIONARITY
+Original ADF p-value: 0.349811
+Differenced ADF p-value: 0.000000
+Conclusion: The original series is non-stationary, while the first-differenced series is stationary at the 5% level.
+
+3. MODEL EVALUATION
+The models were compared on the final 20% of the time-ordered data.
+Best model by test RMSE: Holt-Winters
+MAE: 1445.27
+RMSE: 2006.08
+WAPE: 24.54%
+MAPE: 265.17%
+
+4. FUTURE FORECAST
+The next 30 days were forecast using the weekly seasonal naive method.
+This method repeats the most recent 7-day rental pattern. It is a simple
+baseline and assumes the recent weekly pattern continues. It does not
+account for future weather, holidays, events or other external factors.
+
+5. CONCLUSION
+The dataset contains daily and weekly patterns in bike rental demand.
+The ADF test is used to assess stationarity, and first differencing is
+applied to reduce non-stationarity where required. Several forecasting
+methods were compared using MAE, RMSE, MAPE and WAPE. The model with the
+lowest test RMSE is reported above. The 30-day forecast is a simple
+weekly-pattern baseline, so it should be treated as an estimate rather
+than a guarantee of future demand.
